@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga & Meditation | Wellness & Meditation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">YOGA <span>&amp; MEDITATION</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#yoga">Yoga</a>
+        <a href="#meditation">Meditation</a>
+        <a href="#matcher">Mood Match</a>
+        <a href="#garden">Garden</a>
+        <a href="#explore">Explore</a>
+    </nav>
+    <button id="sleepToggle" class="small-btn">🌙 Night Mode</button>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">A JOURNEY TOWARDS INNER PEACE</p>
+        <h1>Find Your Inner Peace.<br><span>Discover Yourself.</span></h1>
+        <p>Reconnect with your mind, body and soul through yoga,
+           meditation and mindful living.</p>
+        <a href="#yoga" class="main-btn">Begin Your Journey →</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="intro section">
+    <p class="eyebrow">WELCOME TO YOUR PEACEFUL SPACE</p>
+    <h2>Make time for <span>yourself.</span></h2>
+    <p>Wellness is not a destination. It is a beautiful journey
+       of small moments, conscious choices and mindful living.</p>
+</section>
+
+<!-- YOGA -->
+<section id="yoga" class="section">
+    <p class="eyebrow">MOVE WITH PURPOSE</p>
+    <h2>Explore Our Yoga Practices</h2>
+    <div class="card-grid">
+        <article class="image-card">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700" alt="Beginner yoga">
+            <div><h3>Beginner Yoga</h3><p>Start with gentle movements and simple poses.</p></div>
+        </article>
+        <article class="image-card">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700" alt="Power yoga">
+            <div><h3>Power Yoga</h3><p>Build strength and improve flexibility.</p></div>
+        </article>
+        <article class="image-card">
+            <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=700" alt="Mindful yoga">
+            <div><h3>Mindful Yoga</h3><p>Connect your body and mind through movement.</p></div>
+        </article>
+    </div>
+</section>
+
+<!-- MEDITATION TIMER -->
+<section id="meditation" class="section tinted">
+    <p class="eyebrow">PAUSE. BREATHE. RELAX.</p>
+    <h2>Mindful Meditation</h2>
+    <p>Give yourself a few peaceful minutes.</p>
+    <div class="timer-box">
+        <div id="timer">05:00</div>
+        <p id="timerMessage">Ready to find your peace?</p>
+        <button class="main-btn" onclick="startTimer()">Start</button>
+        <button class="outline-btn" onclick="pauseTimer()">Pause</button>
+        <button class="outline-btn" onclick="resetTimer()">Reset</button>
+    </div>
+</section>
+
+<!-- BREATHING -->
+<section id="breathing" class="section">
+    <p class="eyebrow">FOLLOW YOUR BREATH</p>
+    <h2>Breathing Space</h2>
+    <p>Follow the circle and breathe comfortably.</p>
+    <div class="breathing-circle" id="breathingCircle">
+        <span id="breathText">Ready?</span>
+    </div>
+    <p id="breathInstruction">Press start to begin.</p>
+    <button class="main-btn" onclick="startBreathing()">Start Breathing</button>
+    <button class="outline-btn" onclick="stopBreathing()">Stop</button>
+</section>
+
+<!-- FEATURE 1: MOOD MATCHER -->
+<section id="matcher" class="section tinted">
+    <p class="eyebrow">PERSONALIZED WELLNESS</p>
+    <h2>Discover Your Inner Balance</h2>
+    <p>How are you feeling right now?</p>
+    <div class="mood-options">
+        <button onclick="matchMood('happy')">😊 Happy</button>
+        <button onclick="matchMood('stressed')">😟 Stressed</button>
+        <button onclick="matchMood('sad')">😔 Sad</button>
+        <button onclick="matchMood('tired')">😴 Tired</button>
+        <button onclick="matchMood('anxious')">😰 Anxious</button>
+        <button onclick="matchMood('calm')">😌 Peaceful</button>
+    </div>
+    <div id="moodResult" class="result-box hidden">
+        <h3 id="resultTitle"></h3>
+        <p id="resultMessage"></p>
+        <div class="recommendation-grid">
+            <div><h4>🧘 Yoga</h4><p id="resultYoga"></p></div>
+            <div><h4>🕯️ Meditation</h4><p id="resultMeditation"></p></div>
+            <div><h4>🌬️ Breathing</h4><p id="resultBreathing"></p></div>
+        </div>
+        <button class="main-btn" onclick="startMyRoutine()">Start My Routine</button>
+    </div>
+</section>
+
+<!-- FEATURE 2: PEACE GARDEN -->
+<section id="garden" class="section">
+    <p class="eyebrow">GROW WITH EVERY BREATH</p>
+    <h2>Your Peace Garden</h2>
+    <p>Complete wellness activities and watch your garden grow.</p>
+    <div class="garden-box">
+        <div id="gardenVisual" class="garden-visual">🌱</div>
+        <h3 id="gardenLevel">Your garden is waiting!</h3>
+        <p id="gardenCount">0 wellness activities completed</p>
+        <p>Every completed activity earns one plant.</p>
+        <button class="main-btn" onclick="completeSession()">Complete a Session 🌿</button>
+    </div>
+</section>
+
+<!-- FEATURE 3: EMOTION JOURNAL -->
+<section id="journal" class="section tinted">
+    <p class="eyebrow">EXPRESS YOURSELF</p>
+    <h2>Emotion-to-Color Journal</h2>
+    <p>Give your feelings a color. Write down what is on your mind.</p>
+    <div class="journal-box">
+        <label for="journalMood">Choose your emotion</label>
+        <select id="journalMood">
+            <option value="happy">Happy - Yellow</option>
+            <option value="calm">Calm - Green</option>
+            <option value="sad">Sad - Blue</option>
+            <option value="stressed">Stressed - Orange</option>
+            <option value="peaceful">Peaceful - Lavender</option>
+        </select>
+        <div id="emotionColor" class="emotion-color"></div>
+        <textarea id="journalEntry" placeholder="Write your thoughts here..."></textarea>
+        <button class="main-btn" onclick="saveJournal()">Save My Entry</button>
+        <p id="journalMessage"></p>
+        <div id="journalHistory"></div>
+    </div>
+</section>
+
+<!-- FEATURE 4: SOUND HEALING -->
+<section id="sounds" class="section">
+    <p class="eyebrow">LISTEN AND LET GO</p>
+    <h2>Sound Healing Studio</h2>
+    <p>Choose a peaceful sound for your relaxation time.</p>
+    <div class="sound-grid">
+        <button onclick="playSound('rain')">🌧️<br>Rain</button>
+        <button onclick="playSound('ocean')">🌊<br>Ocean</button>
+        <button onclick="playSound('forest')">🌳<br>Forest</button>
+        <button onclick="playSound('birds')">🐦<br>Birds</button>
+    </div>
+    <div class="audio-box">
+        <p id="soundStatus">Choose a sound to begin.</p>
+        <button class="main-btn" onclick="stopSound()">Stop Sound</button>
+        <label for="volumeControl">Volume</label>
+        <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5">
+    </div>
+</section>
+
+<!-- FEATURE 5: FUTURE SELF -->
+<section id="future" class="section tinted">
+    <p class="eyebrow">YOUR NEXT CHAPTER</p>
+    <h2>Meet Your Future Self</h2>
+    <p>Set a 30-day wellness intention and take one small step each day.</p>
+    <div class="future-box">
+        <label for="futureGoal">My 30-day wellness goal</label>
+        <input type="text" id="futureGoal" placeholder="Example: Meditate for 10 minutes daily">
+        <button class="main-btn" onclick="saveGoal()">Save My Goal</button>
+        <h3 id="goalDisplay">Your journey starts today.</h3>
+        <p id="goalDays">Day 0 of 30</p>
+        <div class="progress-track"><div id="goalProgress"></div></div>
+        <button class="outline-btn" onclick="completeFutureDay()">Complete Today's Step</button>
+    </div>
+</section>
+
+<!-- FEATURE 6: YOGA POSE EXPLORER -->
+<section id="poses" class="section">
+    <p class="eyebrow">LEARN AND EXPLORE</p>
+    <h2>Yoga Pose Explorer</h2>
+    <p>Choose a body area to explore yoga poses.</p>
+    <select id="bodyArea" onchange="explorePose()">
+        <option value="back">Back</option>
+        <option value="shoulders">Shoulders</option>
+        <option value="legs">Legs</option>
+        <option value="whole">Whole Body</option>
+    </select>
+    <div class="pose-box">
+        <div id="poseEmoji">🧘</div>
+        <h3 id="poseName">Cat-Cow Pose</h3>
+        <p id="poseDescription">A gentle movement for spinal mobility.</p>
+        <p id="poseLevel">Beginner</p>
+    </div>
+</section>
+
+<!-- FEATURE 7: MYSTERY CHALLENGE -->
+<section id="challenge" class="section tinted">
+    <p class="eyebrow">A LITTLE SURPRISE EVERY DAY</p>
+    <h2>Mindfulness Mystery Challenge</h2>
+    <p>Discover your mindful challenge for today.</p>
+    <div class="challenge-box">
+        <div id="challengeEmoji">🎁</div>
+        <h3 id="challengeTitle">Your surprise is waiting!</h3>
+        <p id="challengeDescription">Click below to reveal today's challenge.</p>
+        <button class="main-btn" onclick="revealChallenge()">Reveal My Challenge</button>
+        <button class="outline-btn" onclick="completeChallenge()">Complete Challenge</button>
+        <p id="challengeMessage"></p>
+    </div>
+</section>
+
+<!-- FEATURE 8: PEACE POINTS -->
+<section id="points" class="section">
+    <p class="eyebrow">CELEBRATE YOUR PROGRESS</p>
+    <h2>Peace Points & Achievements</h2>
+    <div class="points-box">
+        <div class="points-number">✨ <span id="peacePoints">0</span></div>
+        <p>Your Peace Points</p>
+        <h3 id="badgeTitle">🌱 Beginner of Peace</h3>
+        <p id="badgeMessage">Complete activities to unlock new achievements.</p>
+    </div>
+    <div class="badge-grid">
+        <div>🌱<p>First Step</p></div>
+        <div>🌿<p>Growing Mind</p></div>
+        <div>🌳<p>Peace Keeper</p></div>
+        <div>🌸<p>Mindful Master</p></div>
+    </div>
+</section>
+
+<!-- FEATURE 9: SLEEP MODE -->
+<section id="sleep" class="section tinted">
+    <p class="eyebrow">END YOUR DAY PEACEFULLY</p>
+    <h2>Sleep Preparation Mode</h2>
+    <div class="sleep-box">
+        <div class="moon">🌙</div>
+        <h3>Time to Slow Down</h3>
+        <p>Put away distractions. Relax your mind and prepare for rest.</p>
+        <button class="main-btn" onclick="toggleSleep()">Enter Sleep Mode</button>
+        <p id="sleepMessage"></p>
+    </div>
+</section>
+
+<!-- FEATURE 10: MINDFUL UNIVERSE -->
+<section id="universe" class="section universe-section">
+    <p class="eyebrow">YOUR INNER WORLD</p>
+    <h2>Mindful Universe</h2>
+    <p>Every completed wellness activity adds a star to your universe.</p>
+    <div id="universeSky" class="universe-sky">
+        <span>✦</span><span>✧</span><span>✦</span>
+        <span>✧</span><span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span><span>✦</span>
+        <div id="universeStars">⭐</div>
+    </div>
+    <h3 id="universeMessage">Your universe is waiting to grow.</h3>
+</section>
+
+<!-- WELLNESS TIPS -->
+<section id="tips" class="section">
+    <p class="eyebrow">MINDFUL LIVING</p>
+    <h2>Wellness Tips</h2>
+    <div class="card-grid">
+        <article class="tip-card"><span>💧</span><h3>Stay Hydrated</h3><p>Drink enough water throughout the day.</p></article>
+        <article class="tip-card"><span>🥗</span><h3>Eat Mindfully</h3><p>Choose nutritious foods and enjoy each meal.</p></article>
+        <article class="tip-card"><span>😴</span><h3>Sleep Well</h3><p>Maintain a regular and restful sleep routine.</p></article>
+    </div>
+</section>
+
+<!-- WEEKLY PLANNER -->
+<section id="planner" class="section tinted">
+    <h2>Your Weekly Wellness Planner</h2>
+    <div class="planner-box">
+        <label><input type="checkbox" class="plan-task"> Monday - Morning Yoga</label>
+        <label><input type="checkbox" class="plan-task"> Tuesday - Meditation</label>
+        <label><input type="checkbox" class="plan-task"> Wednesday - Power Yoga</label>
+        <label><input type="checkbox" class="plan-task"> Thursday - Breathing Exercise</label>
+        <label><input type="checkbox" class="plan-task"> Friday - Mindful Yoga</label>
+        <label><input type="checkbox" class="plan-task"> Saturday - Relaxation</label>
+        <label><input type="checkbox" class="plan-task"> Sunday - Self Care</label>
+        <h3 id="completedCount">0 / 7 completed</h3>
+    </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="section">
+    <h2>Your Wellness Progress</h2>
+    <div class="progress-box">
+        <h3>Completed Planner Activities</h3>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <p id="progressText">0% completed</p>
+        <h3>Meditation Minutes</h3>
+        <p id="minuteCount">0 minutes</p>
+        <input type="number" id="minutesInput" min="1" placeholder="Enter minutes">
+        <button class="main-btn" onclick="addMinutes()">Add Minutes</button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section tinted">
+    <p class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
+    <h2>Begin Your Wellness Journey</h2>
+    <p>Take the first step towards a more mindful life.</p>
+    <a href="mailto:hello@example.com" class="main-btn">Contact Us</a>
+</section>
+
+<footer>
+    <h3>Yoga & Meditation</h3>
+    <p>Find your balance. Calm your mind. Live mindfully.</p>
+    <p>© 2026 Yoga & Meditation. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
